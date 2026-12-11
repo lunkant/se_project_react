@@ -65,15 +65,14 @@ const weatherOptions = [
 
 // The utils files contain default clothing items
 
-const baseUrl =
-  process.env.NODE_ENV === "production"
-    ? "https://api.weather-clothes.ftp.sh"
-    : "http://localhost:3001";
+const baseUrl = import.meta.env.PROD
+  ? "https://api.weather-clothes.ftp.sh"
+  : "http://localhost:3001";
 
-const coordinates = {
+const defaultCoordinates = {
   latitude: 40.249199,
   longitude: -75.646759,
 };
 const apiKey = "3b04b0a81838d780d18c690216e966ca";
 
-export { weatherOptions, baseUrl, coordinates, apiKey };
+export { weatherOptions, baseUrl, defaultCoordinates, apiKey };
